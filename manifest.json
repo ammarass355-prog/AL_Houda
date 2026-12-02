@@ -1,0 +1,22 @@
+{
+  "name": "المساعد الإداري لمسجد الهدى",
+  "short_name": "المساعد الإداري",
+  "start_url": "./al.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./191x191.png",
+      "sizes": "191x191",
+      "type": "image/png"
+    },
+    {
+      "src": "./512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

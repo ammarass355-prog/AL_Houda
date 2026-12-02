@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>المساعد الإداري</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="al.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0c0e12">
+</head>
+<body>
+    <!-- شاشة تسجيل الدخول -->
+    <div id="login-screen" class="screen active">
+        <div class="login-card">
+            <div class="logo"><i class="fa-solid fa-mosque"></i></div>
+            <h1>المساعد الإداري</h1>
+            <p>مسجد الهدى</p>
+            <div class="input-group">
+                <label>الدور</label>
+                <select id="role-select">
+                    <option value="admin">مشرف البيانات</option>
+                    <option value="assistant">المشرف الإداري</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="password-input" placeholder="••••••••">
+            </div>
+            <button class="btn-primary" onclick="login()">تسجيل الدخول <i class="fa-solid fa-arrow-left"></i></button>
+        </div>
+    </div>
+    <!-- شاشة الداشبورد -->
+    <div id="dashboard-screen" class="screen">
+        <div class="header">
+            <div class="user-info">
+                <div class="user-title-row">
+                    <h2 id="welcome-name">مرحباً</h2>
+                    <span id="user-role">مدير</span>
+                </div>
+                <!-- شريط المعلومات والحالة تحت اسم المشرف -->
+                <div id="admin-mini-bar" class="admin-mini-bar">
+                    <span class="mini-stat">في الطابور: <strong id="top-queue-count">0</strong></span>
+                    <span class="mini-stat">عدد الطلاب: <strong id="top-students-count">0</strong></span>
+                    <span class="mini-stat conn-pill" id="top-conn-pill">الحالة: <strong id="top-conn-status">أوفلاين</strong></span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button type="button" id="top-sync-btn" class="btn-sync-pill" onclick="openSyncJsonModal()" title="المزامنة">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span>مزامنة</span>
+                </button>
+                <button class="btn-logout" onclick="logout()" title="إغلاق سريع"><i class="fa-solid fa-power-off"></i></button>
+            </div>
+        </div>
+        <div class="grid">
+            <div class="card card-attendance" onclick="openModal('attendance')">
+                <div class="icon-wrapper"><i class="fa-solid fa-fingerprint"></i></div>
+                <h3>تسجيل الحضور</h3>
+                <p>حضور / تأكد </p>
+            </div>
+            <div class="card card-deduction" onclick="openModal('deduction')">
+                <div class="icon-wrapper"><i class="fa-solid fa-scale-balanced"></i></div>
+                <h3>الحسم</h3>
+                <p>خصم العلامات</p>
+            </div>
+            <div class="card card-reward" onclick="openModal('reward')">
+                <div class="icon-wrapper"><i class="fa-solid fa-award"></i></div>
+                <h3>بطاقة مكافأة</h3>
+                <p>إضافة علامات</p>
+            </div>
+            <div class="card card-student" onclick="openModal('student')">
+                <div class="icon-wrapper"><i class="fa-solid fa-user-astronaut"></i></div>
+                <h3>بيانات الطالب</h3>
+                <p>الملف الشخصي</p>
+            </div>
+            <div class="card card-custom" onclick="openModal('custom')">
+                <div class="icon-wrapper"><i class="fa-solid fa-layer-group"></i></div>
+                <h3>خانة مخصصة</h3>
+                <p>إضافة حقل جديد</p>
+            </div>
+            <div class="card card-info" onclick="openModal('info')">
+                <div class="icon-wrapper"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>الاطلاع</h3>
+                <p>التقارير والإحصائيات</p>
+            </div>
+            <div class="card card-whatsapp" onclick="openModal('whatsapp')">
+                <div class="icon-wrapper"><i class="fa-brands fa-whatsapp"></i></div>
+                <h3>واتساب</h3>
+                <p>صياغة الرسائل والإشعارات</p>
+            </div>
+        </div>
+    </div>
+    <!-- النافذة المنبثقة -->
+    <div id="modal-overlay" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 id="modal-title">عنوان</h2>
+                <button class="btn-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="al.js"></script>
+</body>
+</html>
